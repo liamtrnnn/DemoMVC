@@ -1,0 +1,21 @@
+@model DemoMVC.Models.Demo
+
+<h1>Xóa Sinh Vien
+    
+</h1>
+
+<p>Bạn có chắc muốn xóa?</p>
+
+<p>Họ tên: @Model.HoTen</p>
+<p>Địa chỉ: @Model.Address</p>
+<p>Trường: @Model.University</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit">Xóa</button>
+
+    <a asp-action="Index">Hủy</a>
+
+</form>

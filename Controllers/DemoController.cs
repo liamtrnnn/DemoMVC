@@ -1,21 +1,114 @@
+using DemoMVC.Data;
+using DemoMVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace DemoMVC.Controllers
 {
     public class DemoController : Controller
     {
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public DemoController(ApplicationDbContext context)
         {
-            return View();
+            _context = context;
+        }
+        public async Task<IActionResult> Index()
+       
+       
+        {
+         var demos = await _context.Demos.ToListAsync();
+
+         return View(demos);
         }
 
-        public IActionResult Delete()
+
+
+
+        [HttpGet]
+         public IActionResult Create()
         {
-            // Giả lập xóa sản phẩm
-
-            TempData["ThongBao"] = "Xóa sản phẩm thành công!";
-
-            return RedirectToAction("Index");
+          return View();
         }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Create(Demo demo)
+        {
+              if (ModelState.IsValid)
+       {
+        _context.Demos.Add(demo);
+
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+        }
+
+          return View(demo);
+        }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+         var demo = await _context.Demos.FindAsync(id);
+
+         if (demo == null)
+        {
+        return NotFound();
+        }
+
+         return View(demo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Demo demo)
+        {
+         if (id != demo.Id)
+        {
+                  return NotFound();
+        }
+
+           if (ModelState.IsValid)
+        {
+         _context.Demos.Update(demo);
+
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+        }
+
+           return View(demo);
+        }
+        [HttpGet]
+         public async Task<IActionResult> Delete(int id)
+        {
+             var demo = await _context.Demos.FindAsync(id);
+
+            if (demo == null)
+        {
+        return NotFound();
+        }
+
+               return View(demo);
+        }
+        [HttpPost]
+         public async Task<IActionResult> DeleteConfirmed(int id)
+         {
+              var demo = await _context.Demos.FindAsync(id);
+
+             if (demo != null)
+            {
+             _context.Demos.Remove(demo);
+
+                 await _context.SaveChangesAsync();
+             }
+
+             return RedirectToAction(nameof(Index));
+        }
+
+
+
+
+
+
     }
 }

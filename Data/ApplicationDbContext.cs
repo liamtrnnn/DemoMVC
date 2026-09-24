@@ -12,5 +12,16 @@ namespace DemoMVC.Data
         }
 
         public DbSet<Product> Products { get; set; }
+
+         public DbSet<Demo> Demos { get; set; }
+    
+   
     }
+
 }
+
+
+
+
+
+

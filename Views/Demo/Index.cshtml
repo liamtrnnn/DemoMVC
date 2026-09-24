@@ -1,64 +1,71 @@
+@model IEnumerable<DemoMVC.Models.Demo>
+
 @{
-    ViewData["Title"] = "Quản lý sản phẩm";
+    ViewData["Title"] = "Danh sách Sinh vien ";
 }
 
-<div class="container mt-5">
+<div class="container mt-4">
 
-    <h1 class="text-center mb-4">
-        QUẢN LÝ SẢN PHẨM
-    </h1>
+    <!-- Tiêu đề + nút Thêm -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Danh sách Sinh viên</h1>
 
-    @if (TempData["ThongBao"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show">
-            <strong>Thành công!</strong>
-            @TempData["ThongBao"]
+        <a asp-action="Create" class="btn btn-primary">     
+            + Thêm mới
+        </a>
+    </div>
 
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert">
-            </button>
-        </div>
-    }
-
-    <div class="card shadow">
-
-        <div class="card-header bg-primary text-white">
-            Danh sách sản phẩm
-        </div>
-
+    <!-- Bảng dữ liệu -->
+    <div class="card shadow-sm">
         <div class="card-body">
 
-            <table class="table table-bordered table-hover">
+            <table class="table table-bordered table-hover align-middle">
 
                 <thead class="table-dark">
                     <tr>
-                        <th>ID</th>
-                        <th>Tên sản phẩm</th>
-                        <th>Giá</th>
-                        <th>Thao tác</th>
+                        <th style="width: 70px;">ID</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Địa chỉ</th>
+                        <th>Trường đại học</th>
+                        <th style="width: 170px;">Chức năng</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Laptop</td>
-                        <td>20.000.000</td>
-                        <td>
-                            <a asp-controller="Demo"
-                               asp-action="Delete"
-                               class="btn btn-danger">
-                                Xóa
-                            </a>
-                        </td>
-                    </tr>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+
+                            <td>@item.HoTen</td>
+
+                            <td>@item.Email</td>
+
+                            <td>@item.Address</td>
+
+                            <td>@item.University</td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Sửa
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-danger btn-sm ms-1">
+                                    Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
                 </tbody>
 
             </table>
 
         </div>
-
     </div>
 
 </div>

@@ -1,0 +1,98 @@
+@model DemoMVC.Models.Demo
+
+@{
+    ViewData["Title"] = "Sửa Demo";
+}
+
+<div class="container mt-4" style="max-width: 700px;">
+
+    <h1 class="mb-4">Sửa Demo</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Edit">
+
+                <!-- ID -->
+                <input type="hidden" asp-for="Id" />
+
+                <!-- Họ tên -->
+                <div class="mb-3">
+                    <label asp-for="HoTen" class="form-label">
+                        Họ tên
+                    </label>
+
+                    <input asp-for="HoTen"
+                           class="form-control"
+                           placeholder="Nhập họ tên" />
+
+                    <span asp-validation-for="HoTen"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        Email
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="Nhập email" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Địa chỉ -->
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label">
+                        Địa chỉ
+                    </label>
+
+                    <input asp-for="Address"
+                           class="form-control"
+                           placeholder="Nhập địa chỉ" />
+
+                    <span asp-validation-for="Address"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Trường đại học -->
+                <div class="mb-3">
+                    <label asp-for="University" class="form-label">
+                        Trường đại học
+                    </label>
+
+                    <input asp-for="University"
+                           class="form-control"
+                           placeholder="Nhập tên trường" />
+
+                    <span asp-validation-for="University"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Nút -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Lưu thay đổi
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary ms-2">
+                        Quay lại
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
