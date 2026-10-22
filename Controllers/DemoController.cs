@@ -16,7 +16,7 @@ namespace DemoMVC.Controllers
         public async Task<IActionResult> Index()
        
        
-        {
+        {   
          var demos = await _context.Demos.ToListAsync();
 
          return View(demos);

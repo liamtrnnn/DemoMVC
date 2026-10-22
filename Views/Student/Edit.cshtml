@@ -1,0 +1,55 @@
+
+@model DemoMVC.Models.Student
+@using DemoMVC.Models
+
+@{
+    ViewData["Title"] = "Sửa sinh viên";
+    var faculties = ViewBag.Faculties as List<Faculty>;
+}
+
+<div class="container mt-4">
+    <h2>SỬA SINH VIÊN</h2>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.StudentCode"
+          method="post">
+
+        <input type="hidden" asp-for="StudentCode" />
+
+        <div class="mb-3">
+            <label class="form-label">Mã sinh viên</label>
+            <input value="@Model.StudentCode"
+                   class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Họ và tên</label>
+            <input asp-for="FullName"
+                   class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Khoa</label>
+            <select asp-for="FacultyId"
+                    class="form-select" required>
+                @if (faculties != null)
+                {
+                    @foreach (var faculty in faculties)
+                    {
+                        <option value="@faculty.FacultyId">
+                            @faculty.FacultyName
+                        </option>
+                    }
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Lưu thay đổi
+        </button>
+
+        <a asp-action="List" class="btn btn-secondary">
+            Quay lại
+        </a>
+    </form>
+</div>
