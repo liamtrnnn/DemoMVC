@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">Bảng điều khiển</div>
+            <h1 class="page-title">Xin chào, @User.Identity.Name</h1>
+            <p class="page-subtitle">Tổng quan nhanh về dữ liệu đào tạo của bạn.</p>
+        </div>
+        <a asp-controller="Student" asp-action="Index" class="btn btn-primary">Quản lý sinh viên</a>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="stat-card d-flex justify-content-between align-items-center">
+                <div><div class="stat-label">Tổng sinh viên</div><div class="stat-value">@ViewBag.StudentCount</div></div>
+                <div class="stat-icon">SV</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card d-flex justify-content-between align-items-center">
+                <div><div class="stat-label">Tổng số khoa</div><div class="stat-value">@ViewBag.FacultyCount</div></div>
+                <div class="stat-icon">KH</div>
+            </div>
+        </div>
+    </div>
+    <div class="surface-card p-4 p-lg-5">
+        <div class="eyebrow">Bắt đầu nhanh</div>
+        <h2 class="h4 mb-3">Quản lý dữ liệu tập trung, đơn giản</h2>
+        <p class="text-secondary mb-4">Tra cứu sinh viên, quản lý các khoa và nhập dữ liệu hàng loạt từ tệp Excel.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Student" asp-action="Index" class="btn btn-outline-primary">Danh sách sinh viên</a>
+            <a asp-controller="Faculty" asp-action="Index" class="btn btn-outline-primary">Danh sách khoa</a>
+            @if (User.IsInRole("Admin") || User.IsInRole("QuanLySinhVien") || User.IsInRole("QuanLyKhoa"))
+            {
+                <a asp-controller="Import" asp-action="Index" class="btn btn-outline-primary">Nhập dữ liệu Excel</a>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Quản lý đào tạo hiện đại</div>
+            <h1>Mọi dữ liệu sinh viên, trong tầm tay.</h1>
+            <p>Quản lý danh sách sinh viên và khoa trên một nền tảng thống nhất. Tìm kiếm nhanh, nhập Excel thuận tiện và kiểm soát quyền truy cập an toàn.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-accent btn-lg">Đăng nhập hệ thống</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">Tạo tài khoản</a>
+            </div>
+        </div>
+    </section>
+    <div class="row g-3 mt-2">
+        <div class="col-md-4"><div class="stat-card"><div class="stat-icon mb-3">01</div><strong>Quản lý tập trung</strong><p class="text-secondary mt-2 mb-0">Hồ sơ sinh viên liên kết trực tiếp với khoa.</p></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="stat-icon mb-3">02</div><strong>Tìm kiếm tức thì</strong><p class="text-secondary mt-2 mb-0">Tra cứu theo mã, họ tên hoặc khoa và phân trang.</p></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="stat-icon mb-3">03</div><strong>Phân quyền an toàn</strong><p class="text-secondary mt-2 mb-0">Identity, xác minh email và phân quyền theo nghiệp vụ.</p></div></div>
+    </div>
+}

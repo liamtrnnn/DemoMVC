@@ -1,8 +1,11 @@
-
 @model IEnumerable<DemoMVC.Models.Student>
 
 @{
     ViewData["Title"] = "Danh sách sinh viên";
+
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    string searchString = ViewBag.SearchString;
 }
 
 <div class="container mt-4">
@@ -17,6 +20,26 @@
         </a>
     </div>
 
+    <!-- Tìm kiếm -->
+    <form asp-action="List" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text"
+                   name="searchString"
+                   value="@searchString"
+                   class="form-control"
+                   placeholder="Nhập mã sinh viên hoặc họ tên..." />
+
+            <button type="submit" class="btn btn-success">
+                Tìm kiếm
+            </button>
+
+            <a asp-action="List" class="btn btn-secondary">
+                Xóa tìm kiếm
+            </a>
+        </div>
+    </form>
+
+    <!-- Bảng sinh viên -->
     <table class="table table-bordered table-hover">
         <thead class="table-dark">
             <tr>
@@ -34,6 +57,7 @@
                     <td>@student.StudentCode</td>
                     <td>@student.FullName</td>
                     <td>@student.Faculty?.FacultyName</td>
+
                     <td>
                         <a asp-action="Edit"
                            asp-route-id="@student.StudentCode"
@@ -44,7 +68,7 @@
                         <a asp-action="Delete"
                            asp-route-id="@student.StudentCode"
                            class="btn btn-danger btn-sm">
-                            Xoá
+                            Xóa
                         </a>
                     </td>
                 </tr>
@@ -52,5 +76,50 @@
         </tbody>
     </table>
 
-</div>
+    <!-- Phân trang -->
+    @if (totalPages > 1)
+    {
+        <nav>
+            <ul class="pagination">
 
+                @if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="List"
+                           asp-route-page="@(currentPage - 1)"
+                           asp-route-searchString="@searchString">
+                            « Trước
+                        </a>
+                    </li>
+                }
+
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="List"
+                           asp-route-page="@i"
+                           asp-route-searchString="@searchString">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                @if (currentPage < totalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="List"
+                           asp-route-page="@(currentPage + 1)"
+                           asp-route-searchString="@searchString">
+                            Sau »
+                        </a>
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    }
+
+</div>

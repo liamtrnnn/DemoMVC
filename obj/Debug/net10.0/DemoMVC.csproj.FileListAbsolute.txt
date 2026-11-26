@@ -371,3 +371,14 @@ C:\DemoMVC\obj\Debug\net10.0\refint\DemoMVC.dll
 C:\DemoMVC\obj\Debug\net10.0\DemoMVC.pdb
 C:\DemoMVC\obj\Debug\net10.0\DemoMVC.genruntimeconfig.cache
 C:\DemoMVC\obj\Debug\net10.0\ref\DemoMVC.dll
+C:\DemoMVC\bin\Debug\net10.0\ClosedXML.dll
+C:\DemoMVC\bin\Debug\net10.0\ClosedXML.Parser.dll
+C:\DemoMVC\bin\Debug\net10.0\DocumentFormat.OpenXml.dll
+C:\DemoMVC\bin\Debug\net10.0\DocumentFormat.OpenXml.Framework.dll
+C:\DemoMVC\bin\Debug\net10.0\ExcelNumberFormat.dll
+C:\DemoMVC\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\DemoMVC\bin\Debug\net10.0\RBush.dll
+C:\DemoMVC\bin\Debug\net10.0\SixLabors.Fonts.dll
+C:\DemoMVC\bin\Debug\net10.0\System.IO.Packaging.dll
+C:\DemoMVC\obj\Debug\net10.0\compressed\3xqpwvxjmo-{0}-dr852jriyp-dr852jriyp.gz
+C:\DemoMVC\obj\Debug\net10.0\compressed\i7pifeklos-{0}-xr2wil9m8j-xr2wil9m8j.gz

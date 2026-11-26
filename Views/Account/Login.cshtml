@@ -1,0 +1,23 @@
+@model DemoMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+<div class="surface-card auth-shell">
+    <div class="eyebrow">Chào mừng trở lại</div><h1 class="page-title">Đăng nhập</h1><p class="page-subtitle mb-4">Đăng nhập vào hệ thống quản lý đào tạo.</p>
+    <form asp-action="Login" method="post">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        @if (Model.NeedsEmailConfirmation)
+        {
+            <div class="alert alert-warning py-2">
+                <a asp-action="ResendConfirmation" asp-route-email="@Model.Email">Gửi lại email xác thực</a>
+            </div>
+        }
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="username" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="text-danger small"></span></div>
+        <div class="form-check mb-3"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label"></label></div>
+        <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+    </form>
+    <div class="d-flex justify-content-between mt-3 small"><a asp-action="ForgotPassword">Quên mật khẩu?</a><a asp-action="Register">Tạo tài khoản</a></div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

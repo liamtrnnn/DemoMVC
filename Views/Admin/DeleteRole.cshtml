@@ -1,0 +1,6 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole
+@{
+    ViewData["Title"] = "Xóa role";
+}
+<div class="page-heading"><div><div class="eyebrow">Quản trị hệ thống</div><h1 class="page-title">Xóa role</h1></div></div>
+<div class="surface-card form-card"><p>Bạn có chắc muốn xóa role <strong>@Model.Name</strong>?</p><p class="text-secondary">Role đang được sử dụng hoặc role hệ thống sẽ không thể xóa.</p><form asp-action="DeleteRole" asp-route-id="@Model.Id" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-danger" type="submit">Xóa role</button><a asp-action="Roles" class="btn btn-light">Hủy</a></form></div>

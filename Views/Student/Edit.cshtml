@@ -1,55 +1,24 @@
-
-@model DemoMVC.Models.Student
-@using DemoMVC.Models
-
+@model DemoMVC.Models.StudentFormViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
 @{
-    ViewData["Title"] = "Sửa sinh viên";
-    var faculties = ViewBag.Faculties as List<Faculty>;
+    ViewData["Title"] = "Cập nhật sinh viên";
 }
-
-<div class="container mt-4">
-    <h2>SỬA SINH VIÊN</h2>
-
-    <form asp-action="Edit"
-          asp-route-id="@Model.StudentCode"
-          method="post">
-
-        <input type="hidden" asp-for="StudentCode" />
-
-        <div class="mb-3">
-            <label class="form-label">Mã sinh viên</label>
-            <input value="@Model.StudentCode"
-                   class="form-control" readonly />
+<div class="page-heading"><div><div class="eyebrow">Hồ sơ sinh viên</div><h1 class="page-title">Cập nhật sinh viên</h1></div></div>
+<div class="surface-card form-card">
+    <form asp-action="Edit" asp-route-id="@Model.StudentCode" method="post">
+        <input asp-for="StudentCode" type="hidden" />
+        <div class="mb-3"><label class="form-label">Mã sinh viên</label><input value="@Model.StudentCode" class="form-control" readonly /></div>
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="FacultyId" class="form-label"></label><select asp-for="FacultyId" asp-items="@(new SelectList(ViewBag.Faculties, "FacultyId", "FacultyName"))" class="form-select"></select><span asp-validation-for="FacultyId" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="University" class="form-label"></label><input asp-for="University" class="form-control" /></div>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6"><label asp-for="DateOfBirth" class="form-label"></label><input asp-for="DateOfBirth" type="date" class="form-control" /><span asp-validation-for="DateOfBirth" class="text-danger small"></span></div>
+            <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" type="email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
         </div>
-
-        <div class="mb-3">
-            <label class="form-label">Họ và tên</label>
-            <input asp-for="FullName"
-                   class="form-control" required />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Khoa</label>
-            <select asp-for="FacultyId"
-                    class="form-select" required>
-                @if (faculties != null)
-                {
-                    @foreach (var faculty in faculties)
-                    {
-                        <option value="@faculty.FacultyId">
-                            @faculty.FacultyName
-                        </option>
-                    }
-                }
-            </select>
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Lưu thay đổi
-        </button>
-
-        <a asp-action="List" class="btn btn-secondary">
-            Quay lại
-        </a>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        <a asp-action="Index" class="btn btn-light">Hủy</a>
     </form>
 </div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

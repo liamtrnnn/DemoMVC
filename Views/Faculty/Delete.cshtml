@@ -1,0 +1,10 @@
+@model DemoMVC.Models.Faculty
+@{
+    ViewData["Title"] = "Xóa khoa";
+}
+<div class="page-heading"><div><div class="eyebrow">Xác nhận thao tác</div><h1 class="page-title">Xóa khoa</h1></div></div>
+<div class="surface-card form-card">
+    <p>Bạn có chắc muốn xóa khoa <strong>@Model.FacultyName</strong>?</p>
+    @if (Model.Students.Count > 0) { <div class="alert alert-warning">Khoa có @Model.Students.Count sinh viên, cần chuyển sinh viên sang khoa khác trước khi xóa.</div> }
+    <form asp-action="Delete" asp-route-id="@Model.FacultyId" method="post"><input type="hidden" name="id" value="@Model.FacultyId" /><button type="submit" class="btn btn-danger" disabled="@(Model.Students.Count > 0)">Xóa khoa</button><a asp-action="Index" class="btn btn-light">Hủy</a></form>
+</div>

@@ -1,10 +1,12 @@
 using DemoMVC.Data;
 using DemoMVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace DemoMVC.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class DemoController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -32,7 +34,7 @@ namespace DemoMVC.Controllers
         }
 
 
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Demo demo)
         {
               if (ModelState.IsValid)
@@ -59,7 +61,7 @@ namespace DemoMVC.Controllers
          return View(demo);
         }
 
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Demo demo)
         {
          if (id != demo.Id)
@@ -90,7 +92,7 @@ namespace DemoMVC.Controllers
 
                return View(demo);
         }
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken]
          public async Task<IActionResult> DeleteConfirmed(int id)
          {
               var demo = await _context.Demos.FindAsync(id);

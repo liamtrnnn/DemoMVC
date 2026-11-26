@@ -1,0 +1,14 @@
+@model DemoMVC.Models.FacultyFormViewModel
+@{
+    var editing = Model.FacultyId != 0;
+}
+<div class="modal-header"><h5 class="modal-title">@(editing ? "Cập nhật khoa" : "Thêm khoa")</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+<form class="ajax-entity-form" asp-action="@(editing ? "EditAjax" : "CreateAjax")" asp-route-id="@Model.FacultyId" method="post">
+    <div class="modal-body">
+        <div class="ajax-form-errors text-danger small mb-3"></div>
+        @if (editing) { <input asp-for="FacultyId" type="hidden" /> }
+        <div class="mb-3"><label asp-for="FacultyName" class="form-label"></label><input asp-for="FacultyName" class="form-control" /><span asp-validation-for="FacultyName" class="text-danger small"></span></div>
+        <div><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" rows="3" class="form-control"></textarea></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu</button></div>
+</form>

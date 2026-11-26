@@ -1,0 +1,15 @@
+@model DemoMVC.Models.FacultyFormViewModel
+@{
+    ViewData["Title"] = "Cập nhật khoa";
+}
+<div class="page-heading"><div><div class="eyebrow">Danh mục khoa</div><h1 class="page-title">Cập nhật khoa</h1></div></div>
+<div class="surface-card form-card">
+    <form asp-action="Edit" asp-route-id="@Model.FacultyId" method="post">
+        <input asp-for="FacultyId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <div class="mb-3"><label asp-for="FacultyName" class="form-label"></label><input asp-for="FacultyName" class="form-control" /><span asp-validation-for="FacultyName" class="text-danger small"></span></div>
+        <div class="mb-4"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" rows="3" class="form-control"></textarea></div>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button><a asp-action="Index" class="btn btn-light">Hủy</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

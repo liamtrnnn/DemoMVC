@@ -1,0 +1,18 @@
+@model DemoMVC.Models.EmailViewModel
+@{
+    ViewData["Title"] = "Gửi lại email xác thực";
+}
+<div class="surface-card auth-shell">
+    <div class="eyebrow">Xác thực tài khoản</div>
+    <h1 class="page-title">Gửi lại email xác thực</h1>
+    <form asp-action="ResendConfirmation" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <div class="mb-4">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Gửi lại liên kết</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+*.log
+*.publishsettings
+appsettings.*.local.json

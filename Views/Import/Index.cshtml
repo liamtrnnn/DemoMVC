@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Nhập dữ liệu Excel";
+    var errors = ViewBag.ImportErrors as List<string> ?? [];
+}
+<div class="page-heading"><div><div class="eyebrow">Công cụ dữ liệu</div><h1 class="page-title">Nhập dữ liệu từ Excel</h1><p class="page-subtitle">Nhập danh mục khoa và hồ sơ sinh viên từ một tệp .xlsx.</p></div><a asp-action="DownloadTemplate" class="btn btn-outline-primary">Tải file mẫu</a></div>
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="surface-card form-card">
+            <h2 class="h5 mb-3">Chọn tệp và chế độ nhập</h2>
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            <form asp-action="Index" method="post" enctype="multipart/form-data">
+                <div class="mb-3"><label for="file" class="form-label">Tệp Excel (.xlsx)</label><input id="file" name="file" type="file" class="form-control" accept=".xlsx" required /><span class="text-danger small">@Html.ValidationMessage("file")</span></div>
+                <fieldset class="mb-4"><legend class="form-label">Chế độ nhập</legend>
+                    <div class="form-check mb-2"><input class="form-check-input" type="radio" name="mode" id="append" value="append" checked /><label class="form-check-label" for="append"><strong>Bổ sung</strong><span class="d-block text-secondary small">Giữ dữ liệu cũ; dòng trùng sẽ được bỏ qua.</span></label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="mode" id="replace" value="replace" /><label class="form-check-label" for="replace"><strong>Ghi đè</strong><span class="d-block text-secondary small">Thay toàn bộ dữ liệu khoa và sinh viên; cần có đủ cả hai sheet.</span></label></div>
+                </fieldset>
+                <div class="alert alert-warning small">Chế độ ghi đè chỉ dành cho Admin và không thể hoàn tác. Hãy sao lưu cơ sở dữ liệu trước khi thực hiện.</div>
+                <button type="submit" class="btn btn-primary">Kiểm tra và nhập dữ liệu</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="surface-card p-4">
+            <h2 class="h5 mb-3">Định dạng workbook</h2>
+            <ul class="small text-secondary mb-0">
+                <li class="mb-2"><strong>Sheet Khoa:</strong> cột bắt buộc <code>TenKhoa</code>; cột tùy chọn <code>MoTa</code>.</li>
+                <li class="mb-2"><strong>Sheet SinhVien:</strong> cột bắt buộc <code>HoTen</code>, <code>Khoa</code>, <code>NgaySinh</code>, <code>Email</code>; tùy chọn <code>MaSinhVien</code>, <code>DiaChi</code>, <code>TruongDaiHoc</code>.</li>
+                <li>Mã sinh viên để trống sẽ được tự động sinh. Tên khoa trong sheet sinh viên phải khớp tên khoa.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+@if (errors.Count > 0)
+{
+    <div class="alert alert-danger mt-3"><strong>Không thể nhập dữ liệu. Vui lòng sửa các dòng sau:</strong><ul class="mb-0 mt-2">@foreach (var error in errors) { <li>@error</li> }</ul></div>
+}

@@ -1,0 +1,7 @@
+@model DemoMVC.Models.RoleFormViewModel
+@{
+    ViewData["Title"] = "Tạo role";
+}
+<div class="page-heading"><div><div class="eyebrow">Quản trị hệ thống</div><h1 class="page-title">Tạo role mới</h1></div></div>
+<div class="surface-card form-card"><form asp-action="CreateRole" method="post"><div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div><div class="mb-4"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger small"></span></div><button class="btn btn-primary" type="submit">Tạo role</button><a asp-action="Roles" class="btn btn-light">Hủy</a></form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

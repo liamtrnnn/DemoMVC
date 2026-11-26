@@ -1,0 +1,27 @@
+@model DemoMVC.Models.UserRoleViewModel
+@{
+    ViewData["Title"] = "Gán quyền";
+}
+<div class="page-heading"><div><div class="eyebrow">Quản trị hệ thống</div><h1 class="page-title">Gán quyền tài khoản</h1><p class="page-subtitle">@Model.Email</p></div></div>
+<div class="surface-card form-card">
+    <form asp-action="UserRoles" asp-route-id="@Model.UserId" method="post">
+        <p class="text-secondary">Chọn các role cần gán. Quyền Admin cấp toàn quyền quản trị hệ thống.</p>
+        <div class="d-grid gap-2 mb-4">
+            @foreach (var role in Model.AllRoles)
+            {
+                <label class="form-check surface-card p-3 ps-5">
+                    @if (Model.Roles.Contains(role, StringComparer.OrdinalIgnoreCase))
+                    {
+                        <input class="form-check-input" type="checkbox" name="selectedRoles" value="@role" checked />
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="checkbox" name="selectedRoles" value="@role" />
+                    }
+                    <span class="form-check-label fw-semibold">@role</span>
+                </label>
+            }
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu quyền</button><a asp-action="Users" class="btn btn-light">Quay lại</a>
+    </form>
+</div>

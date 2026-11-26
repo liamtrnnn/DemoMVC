@@ -1,0 +1,26 @@
+@model DemoMVC.Models.StudentFormViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var editing = Model.StudentCode is not null;
+    var faculties = ViewBag.Faculties as IEnumerable<DemoMVC.Models.Faculty> ?? [];
+}
+<div class="modal-header"><h5 class="modal-title">@(editing ? "Cập nhật sinh viên" : "Thêm sinh viên")</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+<form class="ajax-entity-form" asp-action="@(editing ? "EditAjax" : "CreateAjax")" asp-route-id="@Model.StudentCode" method="post">
+    <div class="modal-body">
+        <div class="ajax-form-errors text-danger small mb-3"></div>
+        @if (editing)
+        {
+            <input asp-for="StudentCode" type="hidden" />
+            <div class="mb-3"><label class="form-label">Mã sinh viên</label><input value="@Model.StudentCode" class="form-control" readonly /></div>
+        }
+        <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="FacultyId" class="form-label"></label><select asp-for="FacultyId" asp-items="@(new SelectList(faculties, "FacultyId", "FacultyName"))" class="form-select"><option value="0">-- Chọn khoa --</option></select><span asp-validation-for="FacultyId" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="University" class="form-label"></label><input asp-for="University" class="form-control" /></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="DateOfBirth" class="form-label"></label><input asp-for="DateOfBirth" type="date" class="form-control" /><span asp-validation-for="DateOfBirth" class="text-danger small"></span></div>
+            <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" type="email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+        </div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu</button></div>
+</form>

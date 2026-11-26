@@ -1,34 +1,10 @@
-
 @model DemoMVC.Models.Student
-
-<div class="container mt-4">
-    <h2>XÓA SINH VIÊN</h2>
-
-    <p>Bạn có chắc chắn muốn xóa sinh viên này không?</p>
-
-    <dl class="row">
-        <dt class="col-sm-3">Mã sinh viên</dt>
-        <dd class="col-sm-9">@Model.StudentCode</dd>
-
-        <dt class="col-sm-3">Họ tên</dt>
-        <dd class="col-sm-9">@Model.FullName</dd>
-
-        <dt class="col-sm-3">Khoa</dt>
-        <dd class="col-sm-9">@Model.Faculty?.FacultyName</dd>
-    </dl>
-
-    <form asp-action="Delete"
-          asp-route-id="@Model.StudentCode"
-          method="post">
-        <input type="hidden" name="id"
-               value="@Model.StudentCode" />
-
-        <button type="submit" class="btn btn-danger">
-            Xác nhận xoá
-        </button>
-
-        <a asp-action="List" class="btn btn-secondary">
-            Huỷ
-        </a>
-    </form>
+@{
+    ViewData["Title"] = "Xóa sinh viên";
+}
+<div class="page-heading"><div><div class="eyebrow">Xác nhận thao tác</div><h1 class="page-title">Xóa sinh viên</h1></div></div>
+<div class="surface-card form-card">
+    <p>Bạn có chắc muốn xóa hồ sơ sinh viên này không? Thao tác không thể hoàn tác.</p>
+    <dl class="row"><dt class="col-sm-4">Mã sinh viên</dt><dd class="col-sm-8">@Model.StudentCode</dd><dt class="col-sm-4">Họ tên</dt><dd class="col-sm-8">@Model.FullName</dd><dt class="col-sm-4">Khoa</dt><dd class="col-sm-8">@Model.Faculty?.FacultyName</dd></dl>
+    <form asp-action="Delete" asp-route-id="@Model.StudentCode" method="post"><input type="hidden" name="id" value="@Model.StudentCode" /><button type="submit" class="btn btn-danger">Xóa sinh viên</button><a asp-action="Index" class="btn btn-light">Hủy</a></form>
 </div>

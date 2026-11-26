@@ -1,0 +1,16 @@
+@model DemoMVC.Models.MessageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="surface-card form-card mx-auto text-center">
+    <div class="stat-icon mx-auto mb-3">✓</div><div class="eyebrow">Thông báo tài khoản</div><h1 class="page-title">@Model.Title</h1>
+    <p class="text-secondary mt-3">@Model.Message</p>
+    @if (!string.IsNullOrWhiteSpace(Model.ConfirmationUrl))
+    {
+        <div class="alert alert-warning mt-3 text-start">
+            <strong>Môi trường Development:</strong> SMTP chưa được cấu hình, hãy
+            <a href="@Model.ConfirmationUrl">nhấp vào đây để xác thực email</a>.
+        </div>
+    }
+    <a asp-action="Login" class="btn btn-primary mt-2">Đến trang đăng nhập</a>
+</div>
